@@ -3,8 +3,8 @@ import { formatDate } from '@/utils/formatDate'
 import { Button, Chip, Link } from '@nextui-org/react'
 import { UpdateIcon } from '@radix-ui/react-icons'
 
-const TodoPage = async ({ params }: { params: { id: string } }) => {
-  const id = params.id
+const TodoPage = async ({ params }: { params: Promise<{ id: string }> }) => {
+  const { id } = await params
   const todo = await prisma.todo.findUnique({
     where: {
       id,

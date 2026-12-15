@@ -2,8 +2,8 @@ import { updateTodo } from '@/lib/actions'
 import prisma from '@/lib/prisma'
 import { Button, Input, Switch, Textarea } from '@nextui-org/react'
 
-const EditPage = async ({ params }: { params: { id: string } }) => {
-  const id = params.id
+const EditPage = async ({ params }: { params: Promise<{ id: string }> }) => {
+  const { id } = await params
   const todo = await prisma.todo.findUnique({
     where: {
       id,
